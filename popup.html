@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Base Agency Styling */
+    body {
+      font-family: 'Inter', sans-serif;
+      width: 420px;
+      margin: 0;
+      color: #1a202c;
+      background-color: #f7fafc;
+    }
+    .header {
+      background-color: #1e293b; /* Deep slate blue */
+      color: #ffffff;
+      padding: 15px;
+      text-align: center;
+    }
+    .header h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0.5px;}
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: #edf2f7;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: #64748b;
+      transition: all 0.2s ease-in-out;
+    }
+    .tab-btn:hover { color: #0ea5e9; }
+    .tab-btn.active {
+      color: #0ea5e9;
+      border-bottom: 2px solid #0ea5e9;
+      margin-bottom: -2px;
+    }
+    
+    /* Content Area */
+    .tab-content {
+      display: none;
+      padding: 15px;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+    .tab-content.active { display: block; }
+    
+    /* Data Sections */
+    .section {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .label {
+      font-weight: 700;
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 4px;
+    }
+    .value { font-size: 13px; word-break: break-all; color: #334155; }
+    
+    /* Grids */
+    .tags-grid, .img-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tag-box {
+      background: #f8fafc;
+      padding: 6px;
+      text-align: center;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .img-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 8px;
+      text-align: center;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0369a1;
+    }
+    
+    ul { margin: 0; padding-left: 20px; font-size: 13px; color: #334155; }
+    .empty { color: #94a3b8; font-style: italic; font-size: 12px; }
+
+    /* Schema Accordion */
+    .accordion {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      cursor: pointer;
+      padding: 12px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid #e2e8f0;
+      outline: none;
+      transition: 0.2s;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .accordion:hover, .accordion.active-acc { background-color: #e2e8f0; }
+    .panel {
+      padding: 10px;
+      background-color: #ffffff;
+      display: none;
+      font-size: 12px;
+      border-left: 3px solid #0ea5e9;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+      margin-top: -5px;
+      border-radius: 0 0 4px 4px;
+      overflow-x: auto;
+    }
+    pre { margin: 0; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', monospace; font-size: 11px; color: #334155;}
+
+    /* Social Preview Card */
+    .social-preview {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+      background: #ffffff;
+    }
+    .social-img {
+      width: 100%;
+      height: 200px;
+      background-color: #e2e8f0;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .social-content { padding: 12px; background: #f8fafc; }
+    .social-domain { font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 4px;}
+    .social-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #0f172a;}
+    .social-desc { font-size: 12px; color: #475569; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Redirect Styles */
+    #tab-response {
+      font-size: 13px;
+    }
+    .redirect-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 0;
+    }
+    .redirect-status {
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #ffffff;
+    }
+    .redirect-url {
+      color: #334155;
+      max-width: 320px;
+      word-break: break-all;
+    }
+    /* Color codes */
+    .status-2xx { background-color: #16a34a; } /* Green */
+    .status-3xx { background-color: #f59e0b; } /* Orange/Yellow */
+    .status-4xx, .status-5xx { background-color: #dc2626; } /* Red */
+    .main-response { font-size: 18px; font-weight: 700; text-align: center; }
+
+    /* Footer */
+    .footer {
+      background-color: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .footer a {
+      color: #64748b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer a:hover {
+      color: #0ea5e9;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h2>SEO Data Extractor</h2>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-target="tab-page">Page Data</button>
+    <button class="tab-btn" data-target="tab-schema">Schema Data</button>
+    <button class="tab-btn" data-target="tab-social">Social Data</button>
+    <button class="tab-btn" data-target="tab-response">Response Codes</button>
+  </div>
+
+  <div id="tab-page" class="tab-content active">
+    <div class="section">
+      <span class="label">Meta Title</span>
+      <div class="value" id="meta-title">Loading...</div>
+    </div>
+    <div class="section">
+      <span class="label">Meta Description</span>
+      <div class="value" id="meta-desc">Loading...</div>
+    </div>
+    <div class="section">
+      <span class="label">Images Overview</span>
+      <div class="img-grid" id="images-grid">
+        </div>
+    </div>
+    <div class="section">
+      <span class="label">Heading Tags</span>
+      <div class="tags-grid" id="headings-grid">
+        </div>
+    </div>
+    <div class="section">
+      <span class="label">Canonical Tag</span>
+      <div class="value" id="canonical">Loading...</div>
+    </div>
+    <div class="section">
+      <span class="label">Meta Robots</span>
+      <div class="value" id="robots">Loading...</div>
+    </div>
+    <div class="section">
+      <span class="label">Hreflang Tags</span>
+      <div class="value" id="hreflang">Loading...</div>
+    </div>
+  </div>
+
+  <div id="tab-schema" class="tab-content">
+    <div id="schema-container">
+      <div class="section"><span class="empty">Scanning for JSON-LD Schema...</span></div>
+    </div>
+  </div>
+
+  <div id="tab-social" class="tab-content">
+    <div class="section">
+      <span class="label">Open Graph Preview</span>
+      <div class="social-preview">
+        <div class="social-img" id="og-image">No Image Provided</div>
+        <div class="social-content">
+          <div class="social-domain" id="og-domain">website.com</div>
+          <div class="social-title" id="og-title">No OG Title</div>
+          <div class="social-desc" id="og-desc">No OG Description provided.</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <span class="label">Raw Social Tags Found</span>
+      <div class="value" id="og-raw">Loading...</div>
+    </div>
+  </div>
+
+  <div id="tab-response" class="tab-content">
+    <div class="section">
+      <span class="label">Final Response</span>
+      <div class="value main-response" id="main-status">
+        <span class="empty">Scanning...</span>
+      </div>
+    </div>
+    <div class="section">
+      <span class="label">Redirect Chain</span>
+      <div id="redirect-list">
+        <span class="empty">No redirects found in the current chain.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://atkinsonsmithdigital.com/" target="_blank">SEO Data Extractor by Atkinson Smith Digital</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

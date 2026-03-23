@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "SEO Data Extractor",
+  "version": "1.3",
+  "description": "Extracts on-page SEO, Schema, Social, and Redirect data.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webRequest",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
